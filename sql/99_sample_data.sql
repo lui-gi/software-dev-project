@@ -21,9 +21,9 @@ INSERT INTO job_titles (job_titleID, job_title) VALUES
 INSERT INTO employees
 (fname, lname, email, hireDate, salary, SSN, addressID, DOB, phone,
  emergency_contact_name, emergency_contact_phone) VALUES
-('Ada',   'Lovelace', 'ada@z.com',   '2024-01-15', 95000.00, '111-11-1111', 1, '1990-12-10', '404-555-0101', 'Byron Lovelace', '404-555-0199'),
-('Alan',  'Turing',   'alan@z.com',  '2025-03-01', 88000.00, '222-22-2222', 1, '1991-06-23', '404-555-0102', 'Ethel Turing',   '404-555-0198'),
-('Grace', 'Hopper',   'grace@z.com', '2026-06-20', 72000.00, '333-33-3333', 2, '1992-12-09', '770-555-0103', 'Vincent Hopper', '770-555-0197');
+('Tom',    'Nook',  'tom@z.com',    '2024-01-15', 95000.00, '111-11-1111', 1, '1990-12-10', '404-555-0101', 'Mary Nook',      '404-555-0199'),
+('Billy',  'Bob',   'billy@z.com',  '2025-03-01', 88000.00, '222-22-2222', 1, '1991-06-23', '404-555-0102', 'Sue Bob',        '404-555-0198'),
+('Donkey', 'Kong',  'donkey@z.com', '2026-06-20', 72000.00, '333-33-3333', 2, '1992-12-09', '770-555-0103', 'Lisa Kong',      '770-555-0197');
 
 INSERT INTO employee_division (empID, divID) VALUES (1, 1), (2, 1), (3, 2);
 INSERT INTO employee_job_titles (empID, job_titleID) VALUES (1, 100), (2, 100), (3, 200);

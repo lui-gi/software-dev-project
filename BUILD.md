@@ -38,7 +38,7 @@ export EMS_SEED_PASSWORD='<password for the demo logins, 8+ characters>'
 java -cp "out:lib/*" ems.tools.SeedUsers
 ```
 
-This creates the logins `hradmin` (HR Admin) and `ada`, `alan`, `grace` (General Employees for empID 1 to 3). The seed tool needs INSERT on `users`, which the account above has.
+This creates the logins `hradmin` (HR Admin) and `employee1`, `employee2`, `employee3` (General Employees for empID 1 to 3). The seed tool needs INSERT on `users`, which the account above has.
 
 ## 5. Run
 
@@ -57,4 +57,4 @@ javac -d out-test -cp "out:lib/*" $(find test -name '*.java')
 java -cp "out-test:out:lib/*" ems.TestRunner sql
 ```
 
-Each line prints `PASS` or `FAIL` with the test ID from "Programming Tasks and Test Cases" (T1-1 to T10-4).
+Each line prints `PASS` or `FAIL` with the test ID from "Programming Tasks and Test Cases" (T1-1 to T10-4), plus the supplemental range-raise tests S-1 to S-3.

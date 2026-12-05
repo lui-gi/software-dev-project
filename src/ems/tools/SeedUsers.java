@@ -22,8 +22,8 @@ public final class SeedUsers {
         Supplier<java.sql.Connection> source = Database::open;
         AuthService auth = new AuthService(new UserDao(source));
         auth.createUser("hradmin", password, Role.HR_ADMIN, null);
-        String[] names = {"ada", "alan", "grace"};
+        String[] names = {"employee1", "employee2", "employee3"};
         for (int i = 0; i < names.length; i++) auth.createUser(names[i], password, Role.EMPLOYEE, i + 1);
-        System.out.println("Created hradmin, ada, alan and grace.");
+        System.out.println("Created hradmin, employee1, employee2 and employee3.");
     }
 }

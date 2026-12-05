@@ -61,10 +61,10 @@ public final class TestRunner {
         // PT-1 update employee
         t.put("T1-1 change one field", () -> {
             Employee before = emp(2), e = emp(2);
-            e.setEmail("alan.turing@z.com");
+            e.setEmail("billy.bob@z.com");
             SVC.update(HR, e);
             Employee after = emp(2);
-            eq("alan.turing@z.com", after.getEmail());
+            eq("billy.bob@z.com", after.getEmail());
             eq(before.getFname() + before.getLname() + before.getSalary() + before.getSsn() + before.getAddress(),
                after.getFname() + after.getLname() + after.getSalary() + after.getSsn() + after.getAddress());
         });
@@ -99,12 +99,12 @@ public final class TestRunner {
         });
         t.put("T1-6 invalid data rejected", () -> {
             Employee e = emp(2);
-            e.setEmail("alan.z.com");
+            e.setEmail("billy.z.com");
             ok(expectValidation(() -> SVC.update(HR, e)).toLowerCase().contains("email"), "message should name email");
             Employee f = emp(2);
             f.setSalary(new BigDecimal("-5"));
             ok(expectValidation(() -> SVC.update(HR, f)).toLowerCase().contains("salary"), "message should name salary");
-            eq("alan@z.com", scalar("SELECT email FROM employees WHERE empID=2"));
+            eq("billy@z.com", scalar("SELECT email FROM employees WHERE empID=2"));
             eq("88000.00", scalar("SELECT salary FROM employees WHERE empID=2"));
         });
         t.put("T1-7 rollback on failure", () -> {
@@ -117,7 +117,7 @@ public final class TestRunner {
             Employee e = emp(2);
             e.setEmail("x@z.com");
             expectDenied(() -> SVC.update(empUser(2), e));
-            eq("alan@z.com", scalar("SELECT email FROM employees WHERE empID=2"));
+            eq("billy@z.com", scalar("SELECT email FROM employees WHERE empID=2"));
         });
 
         // PT-2 delete
@@ -208,7 +208,7 @@ public final class TestRunner {
             ok(u.isHrAdmin(), "should be HR Admin");
         });
         t.put("T4-2 employee logs in", () -> {
-            User u = AUTH.login("alan", PW).orElseThrow();
+            User u = AUTH.login("employee2", PW).orElseThrow();
             ok(u.role() == Role.EMPLOYEE && u.empID() == 2, "should be employee 2");
         });
         t.put("T4-3 wrong password", () -> ok(AUTH.login("hradmin", "wrong").isEmpty(), "must not log in"));
@@ -223,10 +223,10 @@ public final class TestRunner {
         });
 
         // PT-5 search
-        t.put("T5-1 search by empID", () -> names(search(HR, SearchField.EMPID, "2"), "Alan Turing"));
-        t.put("T5-2 search by partial name", () -> names(search(HR, SearchField.NAME, "lov"), "Ada Lovelace"));
-        t.put("T5-3 search by DOB", () -> names(search(HR, SearchField.DOB, "1992-12-09"), "Grace Hopper"));
-        t.put("T5-4 search by SSN", () -> names(search(HR, SearchField.SSN, "333-33-3333"), "Grace Hopper"));
+        t.put("T5-1 search by empID", () -> names(search(HR, SearchField.EMPID, "2"), "Billy Bob"));
+        t.put("T5-2 search by partial name", () -> names(search(HR, SearchField.NAME, "noo"), "Tom Nook"));
+        t.put("T5-3 search by DOB", () -> names(search(HR, SearchField.DOB, "1992-12-09"), "Donkey Kong"));
+        t.put("T5-4 search by SSN", () -> names(search(HR, SearchField.SSN, "333-33-3333"), "Donkey Kong"));
         t.put("T5-5 no match", () -> {
             names(search(HR, SearchField.EMPID, "999"));
             has(UiScripts.hr(SRC, HR, "1\n1\n999"), "No employees found");
@@ -236,9 +236,9 @@ public final class TestRunner {
             expectValidation(() -> SVC.search(HR, SearchField.SSN, "3333"));
         });
         t.put("T5-7 employee sees only own record", () -> {
-            User alan = empUser(2);
-            names(search(alan, SearchField.NAME, "Hopper"));
-            names(search(alan, SearchField.NAME, "Turing"), "Alan Turing");
+            User emp2 = empUser(2);
+            names(search(emp2, SearchField.NAME, "Kong"));
+            names(search(emp2, SearchField.NAME, "Bob"), "Billy Bob");
         });
         t.put("T5-8 SQL injection attempt", () -> names(search(HR, SearchField.NAME, "x' OR '1'='1")));
 
@@ -274,11 +274,11 @@ public final class TestRunner {
         // PT-9 new hires
         t.put("T9-1 range with one hire", () -> {
             List<Employee> r = REP.newHires(HR, "2026-01-01", "2026-12-31");
-            eq("1", String.valueOf(r.size())); eq("Grace Hopper", r.get(0).fullName());
+            eq("1", String.valueOf(r.size())); eq("Donkey Kong", r.get(0).fullName());
         });
         t.put("T9-2 range with two hires", () -> {
             List<Employee> r = REP.newHires(HR, "2024-01-01", "2025-12-31");
-            eq("Alan Turing,Ada Lovelace", String.join(",", r.stream().map(Employee::fullName).toList()));
+            eq("Billy Bob,Tom Nook", String.join(",", r.stream().map(Employee::fullName).toList()));
         });
         t.put("T9-3 end before start", () ->
             eq("End date must not be before start date", expectValidation(() -> REP.newHires(HR, "2026-12-31", "2026-01-01"))));
@@ -372,8 +372,8 @@ public final class TestRunner {
             }
         }
         AUTH.createUser("hradmin", PW, Role.HR_ADMIN, null);
-        AUTH.createUser("ada", PW, Role.EMPLOYEE, 1);
-        AUTH.createUser("alan", PW, Role.EMPLOYEE, 2);
-        AUTH.createUser("grace", PW, Role.EMPLOYEE, 3);
+        AUTH.createUser("employee1", PW, Role.EMPLOYEE, 1);
+        AUTH.createUser("employee2", PW, Role.EMPLOYEE, 2);
+        AUTH.createUser("employee3", PW, Role.EMPLOYEE, 3);
     }
 }
